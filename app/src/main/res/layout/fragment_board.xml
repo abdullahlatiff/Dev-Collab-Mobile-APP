@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The board: four columns that scroll sideways. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <HorizontalScrollView
+        android:id="@+id/columns"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="10dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/todoColumn"
+                layout="@layout/view_board_column" />
+
+            <include
+                android:id="@+id/progressColumn"
+                layout="@layout/view_board_column" />
+
+            <include
+                android:id="@+id/reviewColumn"
+                layout="@layout/view_board_column" />
+
+            <include
+                android:id="@+id/doneColumn"
+                layout="@layout/view_board_column" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <include
+        android:id="@+id/stateView"
+        layout="@layout/view_state" />
+</FrameLayout>

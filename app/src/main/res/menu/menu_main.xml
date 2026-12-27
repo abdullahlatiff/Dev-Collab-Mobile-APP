@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: search, Ask AI, the bell and the account menu. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/search"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_assistant"
+        android:icon="@drawable/ic_stars"
+        android:title="@string/nav_assistant"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_notifications"
+        android:icon="@drawable/ic_bell"
+        android:title="@string/notifications"
+        app:showAsAction="always" />
+    <!-- An item with a menu inside opens that menu when tapped -->
+    <item
+        android:id="@+id/action_account"
+        android:icon="@drawable/ic_account"
+        android:title="@string/account"
+        app:showAsAction="always">
+        <menu>
+            <item
+                android:id="@+id/action_profile"
+                android:title="@string/nav_profile" />
+            <item
+                android:id="@+id/action_people"
+                android:title="@string/nav_people" />
+            <item
+                android:id="@+id/action_requests"
+                android:title="@string/nav_requests" />
+            <item
+                android:id="@+id/action_orders"
+                android:title="@string/nav_orders" />
+            <item
+                android:id="@+id/action_settings"
+                android:title="@string/nav_settings" />
+            <!-- MainActivity shows this one to admins -->
+            <item
+                android:id="@+id/action_admin"
+                android:title="@string/nav_admin"
+                android:visible="false" />
+            <item
+                android:id="@+id/action_logout"
+                android:title="@string/log_out" />
+        </menu>
+    </item>
+</menu>

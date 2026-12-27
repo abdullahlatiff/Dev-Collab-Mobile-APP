@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The three-colour cube logo, the same shapes as the website's logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#FDBA8C" android:pathData="M32,5L56,18.5L32,32L8,18.5z" />
+    <path android:fillColor="#F97B45" android:pathData="M6,23L30,36.5V60L6,46.5z" />
+    <path android:fillColor="#C2410C" android:pathData="M58,23L34,36.5V60l24,-13.5z" />
+</vector>

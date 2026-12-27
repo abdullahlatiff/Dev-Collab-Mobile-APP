@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme colours. Android uses this file instead of values/colors.xml in dark mode. -->
+<resources>
+    <color name="background">#14181F</color>
+    <color name="surface">#1C222C</color>
+    <color name="surface_input">#242B37</color>
+    <color name="surface_third">#2E3744</color>
+    <color name="text">#F1F3F6</color>
+    <color name="text_muted">#A3ADBB</color>
+    <color name="accent">#FB8A54</color>
+    <color name="danger">#F87171</color>
+    <color name="border_strong">#42BECDE1</color>
+    <color name="accent_soft">#24FB8A54</color>
+    <color name="status_idea">#A78BFA</color>
+    <color name="status_in_progress">#60A5FA</color>
+    <color name="status_abandoned">#FBBF24</color>
+    <color name="status_completed">#34D399</color>
+    <color name="success">#34D399</color>
+</resources>

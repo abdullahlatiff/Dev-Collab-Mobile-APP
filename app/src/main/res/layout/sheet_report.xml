@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The panel to report something.
+     Panels have their own default button, so the main button names our style. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/report_title"
+            android:textAppearance="@style/Text.DevCollab.Heading" />
+
+        <!-- RadioGroup: only one can be chosen -->
+        <RadioGroup
+            android:id="@+id/reasonGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:checkedButton="@id/spamButton">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/spamButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_spam" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/abuseButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_abuse" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/scamButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_scam" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/copyrightButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_copyright" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/inappropriateButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_inappropriate" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/otherButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_other" />
+        </RadioGroup>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="@string/report_details">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/detailsInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="1000"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/errorText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textAppearance="@style/Text.DevCollab.Error"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sendButton"
+            style="@style/Widget.DevCollab.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/send_report" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

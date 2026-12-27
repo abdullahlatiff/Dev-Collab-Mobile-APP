@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android blocks plain http by default. This allows it only for the local server. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 10.0.2.2 is the computer, seen from the emulator -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- For a real phone by USB with "adb reverse tcp:5000 tcp:5000" -->
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

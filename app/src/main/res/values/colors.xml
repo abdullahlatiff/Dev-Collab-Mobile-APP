@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light theme colours, from section 8 of WEB-APP-SUMMARY.md. Dark ones are in values-night. -->
+<resources>
+    <color name="background">#EFEAE4</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_input">#F7F3EF</color>
+    <color name="surface_third">#E8E0D8</color>
+    <color name="text">#1F1814</color>
+    <color name="text_muted">#5A4D44</color>
+    <!-- For text, icons and lines. Never put white text on it -->
+    <color name="accent">#A8360A</color>
+    <color name="danger">#C02638</color>
+    <color name="border_strong">#52462D1E</color>
+    <color name="accent_soft">#1AC2410C</color>
+    <color name="status_idea">#6D28D9</color>
+    <color name="status_in_progress">#1D4ED8</color>
+    <color name="status_abandoned">#8A4F00</color>
+    <color name="status_completed">#047857</color>
+    <color name="success">#0A7A53</color>
+
+    <!-- The same in both themes -->
+    <color name="button">#C2410C</color>
+    <color name="button_pressed">#973208</color>
+    <color name="white">#FFFFFF</color>
+</resources>

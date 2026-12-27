@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One message. MessageAdapter hides the parts it doesn't need and moves the bubble left or right. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="3dp">
+    <TextView
+        android:id="@+id/timeText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingVertical="8dp"
+        tools:text="Thu 31 Dec, 4:00 PM"
+        android:textAppearance="@style/Text.DevCollab.Small" />
+
+    <TextView
+        android:id="@+id/systemText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingVertical="4dp"
+        tools:text="Ali created the group"
+        android:textAppearance="@style/Text.DevCollab.Small" />
+
+    <TextView
+        android:id="@+id/nameText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="2dp"
+        tools:text="Ayesha Khan"
+        android:textAppearance="@style/Text.DevCollab.Small" />
+
+    <LinearLayout
+        android:id="@+id/bubble"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        tools:background="@drawable/bg_bubble_other">
+        <!-- MessageAdapter adds the pictures and files here -->
+        <LinearLayout
+            android:id="@+id/filesBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/messageText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:autoLink="web"
+            android:maxWidth="280dp"
+            tools:text="See you tomorrow"
+            android:textAppearance="@style/Text.DevCollab.Body" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/seenText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="@string/seen"
+        android:textAppearance="@style/Text.DevCollab.Small" />
+</LinearLayout>
