@@ -52,10 +52,14 @@ class ChatsFragment : Fragment() {
     private fun showChats() {
         val state = viewModel.state.value ?: return
         showState(binding.stateView, binding.chatList, state)
+        binding.emptyText.isVisible = false
         if (state is UiState.Success) {
-            adapter.submitList(findChats(state.data))
+            val found = findChats(state.data)
+            adapter.submitList(found)
+            binding.emptyText.isVisible = found.isEmpty()
+            // No chats at all, or none that fits the search
+            binding.emptyText.setText(if (state.data.isEmpty()) R.string.chats_empty else R.string.chats_none_found)
         }
-        binding.emptyText.isVisible = state is UiState.Success && state.data.isEmpty()
     }
 
     // The chats whose name contains the search text. An empty text is in every name

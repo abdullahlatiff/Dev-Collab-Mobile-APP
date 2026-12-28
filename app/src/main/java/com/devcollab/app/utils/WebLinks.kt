@@ -37,6 +37,7 @@ fun screenFor(link: String): AppScreen? {
             "people" -> AppScreen(R.id.peopleFragment)
             "my-projects" -> AppScreen(R.id.myProjectsFragment)
             "messages" -> AppScreen(R.id.chatsFragment)
+            "notifications" -> AppScreen(R.id.notificationsFragment)
             "settings" -> AppScreen(R.id.settingsFragment)
             "admin" -> AppScreen(R.id.adminFragment)
             else -> null

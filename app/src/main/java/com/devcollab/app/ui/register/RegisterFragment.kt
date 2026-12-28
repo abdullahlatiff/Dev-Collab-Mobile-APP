@@ -8,13 +8,13 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import com.devcollab.app.R
 import com.devcollab.app.databinding.FragmentRegisterBinding
 import com.devcollab.app.models.RegisterRequest
 import com.devcollab.app.models.UiState
 import com.devcollab.app.models.User
 import com.devcollab.app.ui.auth.AuthActivity
+import com.devcollab.app.utils.navigateSafely
 
 class RegisterFragment : Fragment() {
 
@@ -30,7 +30,7 @@ class RegisterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.registerButton.setOnClickListener { onRegisterClicked() }
         binding.loginLink.setOnClickListener {
-            findNavController().navigate(R.id.action_register_to_login)
+            navigateSafely(this, R.id.action_register_to_login)
         }
         viewModel.state.observe(viewLifecycleOwner) { state -> showState(state) }
     }

@@ -74,16 +74,15 @@
             android:textColorLink="@color/accent"
             tools:text="Finished the login screen today" />
 
+        <!-- A grid, made in PostAdapter. 13dp + the 3dp around each picture = 16dp, like the text -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/imageList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:clipToPadding="false"
-            android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_image" />
+            android:layout_marginHorizontal="13dp"
+            android:layout_marginTop="9dp"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/item_post_image" />
 
         <!-- Filled by showFileRows() -->
         <LinearLayout

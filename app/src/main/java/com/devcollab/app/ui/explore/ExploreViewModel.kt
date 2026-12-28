@@ -37,7 +37,12 @@ class ExploreViewModel : ViewModel() {
     private var pageCount = 1
     private var loadJob: Job? = null
 
-    init {
+    private var loadedUpdate = -1
+
+    // updateNumber comes from ProjectUpdates. After rotating it is still the same, so nothing loads
+    fun loadIfChanged(updateNumber: Int) {
+        if (updateNumber == loadedUpdate) return
+        loadedUpdate = updateNumber
         loadFirstPage()
     }
 

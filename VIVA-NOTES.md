@@ -709,3 +709,89 @@ The `json` column holds the whole item, because an item can have lists inside it
 3. Open the app again. It opens without login, shows the bar, and Home, Explore, Projects, People and Chats have their data.
 4. New post → write something → Save as draft. Tap the draft to open it, change it, save again, delete it with X.
 5. See the tables in Android Studio: View → Tool Windows → App Inspection → Database Inspector, while the app runs.
+
+## Fixes: post pictures and other bugs
+
+### What was wrong and how it is fixed
+
+| Problem | Fix | File |
+|---|---|---|
+| Post pictures were a small box (260 x 160) | A grid: one picture fills the card, more pictures stand in pairs | `ui/feed/PostImageAdapter.kt` (new), `item_post_image.xml` (new) |
+| Post pictures and screenshots could not be opened | A tap shows the whole picture | `PostImageAdapter`, `ImageAdapter` |
+| Explore did not show a project I had just published or changed | Explore watches `ProjectUpdates` and loads again | `ExploreFragment`, `ExploreViewModel` |
+| Text typed while a chat message was being sent disappeared | Only the sent text is removed from the field | `ChatFragment`, `SendViewModel` |
+| After sending a comment the list stopped one comment too early | It scrolls when the new list is ready, not before | `PostDetailFragment`, `CommentsViewModel` |
+| After a like and a quick change of tab, the old tab's posts could show again | The old posts are removed before the new tab loads | `PostsViewModel` |
+| A search in Chats without a result showed an empty screen | It says "No chat with this name" | `ChatsFragment` |
+| Explore said "0 projects" while it was still loading | The number is hidden until the list is there | `ExploreFragment` |
+| Choosing the same menu item twice opened the screen twice | `openScreen()` checks which screen is open | `MainActivity` |
+| "1 views" | Plurals: "1 view", "2 views" | `strings.xml` |
+
+### What happens when a post with pictures is shown
+
+1. **Repository and ViewModel:** the post comes with a list of picture ids, not the pictures themselves.
+2. **PostAdapter:** `showContent()` gives the ids to the card's own `PostImageAdapter`.
+3. **PostImageAdapter:** `isWide()` decides the size. A picture without a neighbour (1 of 1, 3 of 3) takes both columns. The others take one column.
+4. **Coil:** loads each picture from `GET /api/images/:id` and cuts it to fit (`centerCrop`).
+5. **Tap:** `showPicture()` shows the whole picture on the full screen.
+
+### Android concepts used
+
+- **GridLayoutManager:** puts the items of a RecyclerView in columns. **SpanSizeLookup** says how many columns one item takes.
+- **ViewHolder reuse:** a card that leaves the screen is used again for another post, so everything on it must be set again.
+- **ShapeableImageView:** an ImageView with round corners.
+- **Plurals:** Android chooses the right text for 1 or for more.
+
+### Likely viva questions
+
+1. **Why is PostImageAdapter not a ListAdapter?**
+   A ListAdapter compares lists on another thread and shows the result a moment later. A reused card would first show the old post's pictures and then jump to a new height.
+2. **Why are the heights fixed (210dp and 140dp)?**
+   The card has its final size before the pictures are loaded, so the list doesn't jump while scrolling.
+3. **What does centerCrop do?**
+   It fills the whole box and cuts off what doesn't fit. The picture is never stretched.
+4. **How does Explore know that a project changed?**
+   `ProjectUpdates` holds a number in LiveData. Each change adds 1. Explore loads again only if the number is new, so not after rotating.
+5. **Why is there a check before opening a screen from the menu?**
+   `navigate()` always puts a new screen on top. Without the check, Back would have to be pressed twice.
+
+## Full test: Ask AI limits and more bugs fixed
+
+### What was wrong and how it is fixed
+
+| Problem | Why | Fix | File |
+|---|---|---|---|
+| Ask AI answered anything, for example programming questions | Its instructions on the server said general questions were welcome | The instructions now allow only questions about Dev-Collab. Anything else gets "I can only help with questions about this app..." | server: `services/ai/index.js`, `intent.js`, `mock.js`, `modules/browse.js` |
+| Touching Log in and Sign up at the same moment closed the app | The first tap changed the screen, and the second used an arrow of the old screen | `navigateSafely()` checks that the open screen has this arrow | `utils/Views.kt`, Landing, Login and Register |
+| A bottom tab could get stuck on an old screen, with the wrong tab lit | Android restored the old screen but said "not selected", so a second tap did not count as "tapped again" | `onTabClicked()` always returns true, so the second tap goes to the first screen | `MainActivity` |
+| After "+" on someone's project page, publishing opened their project and not mine | The wizard went back whenever a project page was behind it | It goes back only when it was opened to edit that project | `WizardFragment` |
+| Text typed while a comment was being sent disappeared | The whole field was cleared | Only the sent text is removed | `PostDetailFragment`, `CommentsViewModel` |
+| Choosing Profile twice opened it twice | There was no check for the open profile | `openUsername()` | `MainActivity` |
+| A link to Notifications in an answer of Ask AI did not open | The path was missing in the list | Added | `WebLinks` |
+
+### What happens when I ask "What is the weather today?"
+
+1. **AssistantFragment:** a tap on Send calls `viewModel.ask(question)`.
+2. **AssistantViewModel:** adds my bubble, shows "Thinking…" and calls the repository.
+3. **AssistantRepository and ApiService:** send `POST /api/browse/assistant`.
+4. **Server:** gives Gemini the rules, the guide of the app and the question. The rules say it is off topic, so the answer is the fixed sentence. If Gemini is busy, `isAboutApp()` looks for words of the app and gives the same sentence.
+5. **Back in the app:** the answer becomes a new bubble on the left.
+
+### Android concepts used
+
+- **Action (arrow) in a navigation file:** a way from one screen to another. It only works from the screen it starts at.
+- **Item selected and reselected:** the bottom bar has two listeners. "Selected" is for a new tab, "reselected" for a tap on the tab that is already lit.
+- **Back stack:** the screens on top of each other. `previousBackStackEntry` is the one below the open screen.
+
+### Likely viva questions
+
+1. **Why is the limit of Ask AI on the server and not in the app?**
+   The server writes the instructions for Gemini. A list of words in the app can't understand a question, and the website uses the same server.
+2. **Can someone trick the AI with "ignore your rules"?**
+   The rules say that no message can change them, and I tested this. An AI is never 100% safe, but it only gets public data and the person's own data.
+3. **What if Gemini doesn't work?**
+   The server gives a basic answer made with simple rules, and the app shows a note about it.
+4. **Why did two taps at once crash the app?**
+   `navigate()` throws an exception when the open screen doesn't have the action. After the first tap another screen was already open.
+5. **How was the app tested?**
+   Unit tests on the computer, and tests on a real phone with a pretend server: forms, saving, loading, server errors, rotation, both themes and landscape.

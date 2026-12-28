@@ -2,4 +2,7 @@
 <!-- Sizes used by a layout and by Kotlin code. -->
 <resources>
     <dimen name="bar_height">100dp</dimen>
+    <!-- The heights of a picture in a post: over the whole card, or over half of it -->
+    <dimen name="post_picture_wide">210dp</dimen>
+    <dimen name="post_picture_half">140dp</dimen>
 </resources>

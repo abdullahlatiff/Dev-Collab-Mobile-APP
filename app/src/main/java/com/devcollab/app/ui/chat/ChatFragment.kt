@@ -141,13 +141,21 @@ class ChatFragment : Fragment() {
         // Files can't be taken out of a message that is on its way
         binding.sendProgress.isVisible = isSending
         if (state is UiState.Success) {
-            binding.messageInput.text?.clear()
+            removeSentText()
             viewModel.checkNow(chatId)
             sendViewModel.onResultShown()
         } else if (state is UiState.Error) {
             showMessage(requireContext(), state.message)
             sendViewModel.onResultShown()
         }
+    }
+
+    // Empties the field, but keeps what was typed while the message was on its way
+    private fun removeSentText() {
+        val typed = binding.messageInput.text.toString().trimStart()
+        val rest = typed.removePrefix(sendViewModel.sentText).trimStart()
+        binding.messageInput.setText(rest)
+        binding.messageInput.setSelection(rest.length)
     }
 
     override fun onDestroyView() {

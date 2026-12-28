@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -15,6 +16,7 @@ import com.devcollab.app.R
 import com.devcollab.app.databinding.FragmentExploreBinding
 import com.devcollab.app.models.Project
 import com.devcollab.app.models.UiState
+import com.devcollab.app.repository.ProjectUpdates
 import com.devcollab.app.utils.argument
 import com.devcollab.app.utils.onEndReached
 import com.devcollab.app.utils.showState
@@ -54,6 +56,8 @@ class ExploreFragment : Fragment() {
         }
 
         viewModel.state.observe(viewLifecycleOwner) { state -> showProjects(state) }
+        // Runs when the screen opens, and again after one of my projects changed
+        ProjectUpdates.number.observe(viewLifecycleOwner) { number -> viewModel.loadIfChanged(number) }
         viewModel.total.observe(viewLifecycleOwner) { total ->
             binding.countText.text = resources.getQuantityString(R.plurals.project_count, total, total)
         }
@@ -100,6 +104,8 @@ class ExploreFragment : Fragment() {
     private fun showProjects(state: UiState<List<Project>>) {
         showState(binding.stateView, binding.projectList, state)
         binding.emptyText.isVisible = state is UiState.Success && state.data.isEmpty()
+        // Invisible, not gone: the text keeps its place, so the Sort button stays on the right
+        binding.countText.isInvisible = state !is UiState.Success
         if (state is UiState.Success) {
             adapter.submitList(state.data)
         }

@@ -1,5 +1,5 @@
 // Tells open screens that one of my projects changed, so they load it again.
-// The number goes up by one with every change. My projects and the project page watch it.
+// The number goes up by one with every change. My projects, Explore and the project page watch it.
 package com.devcollab.app.repository
 
 import androidx.lifecycle.LiveData

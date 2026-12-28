@@ -25,6 +25,7 @@ class WebLinksTest {
     fun screenFor_findsThePagesWithoutAValue() {
         assertEquals(AppScreen(R.id.peopleFragment), screenFor("/people"))
         assertEquals(AppScreen(R.id.settingsFragment), screenFor("/settings?tab=account"))
+        assertEquals(AppScreen(R.id.notificationsFragment), screenFor("/notifications"))
         assertEquals(AppScreen(R.id.wizardFragment), screenFor("/projects/new"))
         assertEquals(AppScreen(R.id.adminFragment), screenFor("/admin?tab=reports"))
     }

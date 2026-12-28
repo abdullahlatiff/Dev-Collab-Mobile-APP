@@ -10,6 +10,7 @@ import coil3.load
 import com.devcollab.app.databinding.ItemImageBinding
 import com.devcollab.app.models.FileInfo
 import com.devcollab.app.network.ApiClient
+import com.devcollab.app.utils.showPicture
 
 class ImageAdapter : ListAdapter<FileInfo, ImageAdapter.ImageHolder>(ImageDiff) {
 
@@ -21,7 +22,11 @@ class ImageAdapter : ListAdapter<FileInfo, ImageAdapter.ImageHolder>(ImageDiff) 
     }
 
     override fun onBindViewHolder(holder: ImageHolder, position: Int) {
-        holder.binding.imageView.load(ApiClient.imageUrl(getItem(position).fileId))
+        val picture = holder.binding.imageView
+        val url = ApiClient.imageUrl(getItem(position).fileId) ?: return
+        picture.load(url)
+        // The row shows only the middle of a tall picture. A tap shows all of it
+        picture.setOnClickListener { showPicture(picture.context, url, picture.contentDescription.toString()) }
     }
 
     object ImageDiff : DiffUtil.ItemCallback<FileInfo>() {

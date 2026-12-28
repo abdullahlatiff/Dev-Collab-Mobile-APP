@@ -9,11 +9,11 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.devcollab.app.R
 import com.devcollab.app.databinding.FragmentLandingBinding
 import com.devcollab.app.ui.explore.ProjectAdapter
+import com.devcollab.app.utils.navigateSafely
 
 class LandingFragment : Fragment() {
 
@@ -30,7 +30,7 @@ class LandingFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.loginButton.setOnClickListener { openLogin() }
         binding.registerButton.setOnClickListener {
-            findNavController().navigate(R.id.action_landing_to_register)
+            navigateSafely(this, R.id.action_landing_to_register)
         }
 
         binding.trendingList.adapter = adapter
@@ -43,7 +43,7 @@ class LandingFragment : Fragment() {
     }
 
     private fun openLogin() {
-        findNavController().navigate(R.id.action_landing_to_login)
+        navigateSafely(this, R.id.action_landing_to_login)
     }
 
     // The view is destroyed before the Fragment, so let go of it here

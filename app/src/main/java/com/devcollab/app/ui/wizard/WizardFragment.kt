@@ -107,8 +107,10 @@ class WizardFragment : Fragment() {
 
     private fun openProjectPage(projectId: String) {
         val navController = findNavController()
-        if (navController.previousBackStackEntry?.destination?.id == R.id.projectDetailFragment) {
-            // We came from the project page: go back to it
+        val wasEditing = arguments?.getString("projectId") != null
+        val previousScreen = navController.previousBackStackEntry?.destination?.id
+        if (wasEditing && previousScreen == R.id.projectDetailFragment) {
+            // We came from the page of this project: go back to it
             navController.popBackStack()
         } else {
             // Open the page and remove the wizard, so Back doesn't return to it

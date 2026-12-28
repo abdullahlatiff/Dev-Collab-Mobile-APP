@@ -21,6 +21,10 @@ class CommentsViewModel : ViewModel() {
     private val _sendState = MutableLiveData<UiState<Comment>?>()
     val sendState: LiveData<UiState<Comment>?> = _sendState
 
+    // The last comment that was sent, so the page removes only that text from the field
+    var sentText = ""
+        private set
+
     // A short error to show once
     private val _message = MutableLiveData<String?>()
     val message: LiveData<String?> = _message
@@ -48,14 +52,16 @@ class CommentsViewModel : ViewModel() {
 
     fun send(postId: String, text: String) {
         if (text.isEmpty() || _sendState.value is UiState.Loading) return
+        sentText = text
         _sendState.value = UiState.Loading
         viewModelScope.launch {
             val result = repository.addComment(postId, text)
+            // First the result, so the page knows it must scroll when the new list arrives
+            _sendState.value = result
             if (result is UiState.Success) {
                 comments.add(result.data)
                 _state.value = UiState.Success(comments.toList())
             }
-            _sendState.value = result
         }
     }
 

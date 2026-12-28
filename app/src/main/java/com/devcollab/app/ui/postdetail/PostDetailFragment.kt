@@ -36,6 +36,9 @@ class PostDetailFragment : Fragment() {
     private lateinit var commentAdapter: CommentAdapter
     private var postId = ""
 
+    // true after I sent a comment, until the list shows it
+    private var mustScrollDown = false
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentPostDetailBinding.inflate(inflater, container, false)
         return binding.root
@@ -106,21 +109,32 @@ class PostDetailFragment : Fragment() {
     }
 
     private fun showComments(comments: List<Comment>) {
-        commentAdapter.submitList(comments)
+        // The second part runs when the new comments are in the list
+        commentAdapter.submitList(comments) {
+            // The post is number 0, so the last comment has the number comments.size
+            if (mustScrollDown) _binding?.list?.scrollToPosition(comments.size)
+            mustScrollDown = false
+        }
     }
 
     private fun showSendState(state: UiState<Comment>?) {
         binding.sendButton.isEnabled = state !is UiState.Loading
         if (state is UiState.Success) {
-            binding.commentInput.text?.clear()
-            // Post + comments: scroll down to the new comment
-            val lastPosition = commentAdapter.itemCount
-            binding.list.post { _binding?.list?.scrollToPosition(lastPosition) }
+            removeSentText()
+            mustScrollDown = true
             commentsViewModel.onSendResultShown()
         } else if (state is UiState.Error) {
             showMessage(requireContext(), state.message)
             commentsViewModel.onSendResultShown()
         }
+    }
+
+    // Keeps what the person typed while the comment was on its way
+    private fun removeSentText() {
+        val typed = binding.commentInput.text.toString().trimStart()
+        val rest = typed.removePrefix(commentsViewModel.sentText).trimStart()
+        binding.commentInput.setText(rest)
+        binding.commentInput.setSelection(rest.length)
     }
 
     private fun showErrorMessages() {

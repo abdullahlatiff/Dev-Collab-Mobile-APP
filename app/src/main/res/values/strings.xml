@@ -68,7 +68,11 @@
 
     <string name="project_cover">Project cover</string>
     <string name="project_screenshot">Screenshot</string>
-    <string name="project_views">%1$d views · updated %2$s</string>
+    <string name="post_picture">Picture in the post</string>
+    <plurals name="project_views">
+        <item quantity="one">%1$d view · updated %2$s</item>
+        <item quantity="other">%1$d views · updated %2$s</item>
+    </plurals>
     <string name="project_progress">%1$d%% done</string>
     <string name="price_tag">%1$s · %2$s</string>
     <string name="sale_copy">Buyers get the files. The owner keeps the project.</string>
@@ -279,6 +283,7 @@
     <string name="check_pictures">Cover or screenshots (recommended)</string>
     <string name="search_chats">Search chats</string>
     <string name="chats_empty">No chats yet. Tap New chat to write to someone.</string>
+    <string name="chats_none_found">No chat with this name</string>
     <string name="new_chat">New chat</string>
     <string name="make_group">Make a group</string>
     <string name="group">Group</string>
@@ -412,7 +417,7 @@
         <item>Who could help with my project?</item>
         <item>How does buying a project work?</item>
     </string-array>
-    <string name="assistant_hint">Ask anything…</string>
+    <string name="assistant_hint">Ask about Dev-Collab…</string>
     <string name="send_question">Send question</string>
     <string name="thinking">Thinking…</string>
     <string name="basic_answer">The AI is busy, so this is a basic answer. Try again in a minute.</string>

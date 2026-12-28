@@ -55,6 +55,12 @@
         <item name="strokeColor">@color/border_strong</item>
     </style>
 
+    <!-- Round corners for the pictures in a post -->
+    <style name="Shape.DevCollab.Picture" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
     <style name="Text.DevCollab.Title" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="android:textColor">@color/text</item>
         <item name="android:textStyle">bold</item>

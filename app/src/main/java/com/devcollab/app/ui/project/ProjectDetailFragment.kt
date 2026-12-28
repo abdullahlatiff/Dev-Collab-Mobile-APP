@@ -108,7 +108,9 @@ class ProjectDetailFragment : Fragment() {
         binding.openText.isVisible = project.openToCollab
         binding.titleText.text = project.title
         binding.summaryText.text = project.summary
-        binding.viewsText.text = getString(R.string.project_views, project.views, timeAgo(project.updatedAt))
+        binding.viewsText.text = resources.getQuantityString(
+            R.plurals.project_views, project.views, project.views, timeAgo(project.updatedAt)
+        )
         binding.progressText.text = getString(R.string.project_progress, project.progress)
         binding.progressIndicator.progress = project.progress
     }

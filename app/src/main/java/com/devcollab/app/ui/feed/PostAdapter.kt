@@ -7,14 +7,13 @@ import android.widget.PopupMenu
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.devcollab.app.R
 import com.devcollab.app.databinding.ItemPostBinding
-import com.devcollab.app.models.FileInfo
 import com.devcollab.app.models.Post
 import com.devcollab.app.ui.downloads.showFileRows
-import com.devcollab.app.ui.project.ImageAdapter
 import com.devcollab.app.utils.showAvatar
 import com.devcollab.app.utils.showCover
 import com.devcollab.app.utils.showTextOrHide
@@ -27,11 +26,14 @@ class PostAdapter(private val actions: PostActions) :
     // null until the logged-in user is loaded
     private var myId: String? = null
 
-    // Each card has its own row of pictures, so each holder has its own ImageAdapter
+    // Each card has its own pictures, so each holder has its own PostImageAdapter
     class PostHolder(val binding: ItemPostBinding) : RecyclerView.ViewHolder(binding.root) {
-        val imageAdapter = ImageAdapter()
+        val imageAdapter = PostImageAdapter()
 
         init {
+            val grid = GridLayoutManager(binding.root.context, 2)
+            grid.spanSizeLookup = imageAdapter.spans
+            binding.imageList.layoutManager = grid
             binding.imageList.adapter = imageAdapter
         }
     }
@@ -87,13 +89,8 @@ class PostAdapter(private val actions: PostActions) :
     private fun showContent(holder: PostHolder, post: Post) {
         showTextOrHide(holder.binding.postText, post.text)
 
-        // ImageAdapter works with FileInfo, so wrap each image id in one
-        val images = mutableListOf<FileInfo>()
-        for (imageId in post.images) {
-            images.add(FileInfo(fileId = imageId))
-        }
-        holder.binding.imageList.isVisible = images.isNotEmpty()
-        holder.imageAdapter.submitList(images)
+        holder.binding.imageList.isVisible = post.images.isNotEmpty()
+        holder.imageAdapter.show(post.images)
 
         showFileRows(holder.binding.filesBox, post.files) { file -> actions.onFileClicked(post, file) }
     }

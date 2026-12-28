@@ -60,6 +60,9 @@ class PostsViewModel : ViewModel() {
     // Also called by the Retry button
     fun load() {
         loadJob?.cancel()
+        // Otherwise a like that is still on its way would show the posts of the old tab again
+        posts.clear()
+        nextCursor = null
         _state.value = UiState.Loading
         loadJob = viewModelScope.launch {
             val id = postId

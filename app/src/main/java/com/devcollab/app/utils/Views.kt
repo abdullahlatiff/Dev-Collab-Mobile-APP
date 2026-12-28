@@ -11,6 +11,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.devcollab.app.R
 import com.devcollab.app.databinding.ViewStateBinding
@@ -26,6 +28,13 @@ fun showState(stateView: ViewStateBinding, content: View, state: UiState<*>) {
     if (state is UiState.Error) {
         stateView.errorText.text = state.message
     }
+}
+
+// Follows an arrow (action) of the navigation file. Does nothing if the open screen has no such arrow:
+// when two buttons are touched at once, the first has already changed the screen, and navigate() would crash
+fun navigateSafely(fragment: Fragment, actionId: Int) {
+    val navController = fragment.findNavController()
+    if (navController.currentDestination?.getAction(actionId) != null) navController.navigate(actionId)
 }
 
 // Runs loadMore each time the list is scrolled to its end

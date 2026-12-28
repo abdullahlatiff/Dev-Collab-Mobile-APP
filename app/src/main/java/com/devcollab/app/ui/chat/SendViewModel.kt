@@ -34,6 +34,10 @@ class SendViewModel(application: Application) : AndroidViewModel(application) {
     private val _state = MutableLiveData<UiState<Unit>?>()
     val state: LiveData<UiState<Unit>?> = _state
 
+    // The text that is on its way
+    var sentText = ""
+        private set
+
     fun addFiles(files: List<Uri>) {
         val all = _attachments.value.orEmpty().toMutableList()
         for (file in files) {
@@ -64,6 +68,7 @@ class SendViewModel(application: Application) : AndroidViewModel(application) {
         // Ignores a second tap while the first is on its way
         if (_state.value is UiState.Loading) return
 
+        sentText = text
         _state.value = UiState.Loading
         viewModelScope.launch {
             val result = if (files.isEmpty()) repository.sendText(chatId, text) else sendFiles(chatId, text, files)

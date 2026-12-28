@@ -117,7 +117,10 @@ class MainActivity : AppCompatActivity() {
             navController.navigate(R.id.wizardFragment)
             return false
         }
-        return NavigationUI.onNavDestinationSelected(item, navController)
+        NavigationUI.onNavDestinationSelected(item, navController)
+        // Always true, so the tab lights up even when it reopens a screen on top of its first one.
+        // Tapping it again then goes to its first screen (see setOnItemReselectedListener)
+        return true
     }
 
     // Returns true when the tap was handled
@@ -125,17 +128,22 @@ class MainActivity : AppCompatActivity() {
         when (item.itemId) {
             R.id.action_search -> openExplore()
             R.id.action_assistant -> openAssistant()
-            R.id.action_notifications -> navController.navigate(R.id.notificationsFragment)
+            R.id.action_notifications -> openScreen(R.id.notificationsFragment)
             R.id.action_profile -> openMyProfile()
-            R.id.action_people -> navController.navigate(R.id.peopleFragment)
-            R.id.action_requests -> navController.navigate(R.id.requestsFragment)
-            R.id.action_orders -> navController.navigate(R.id.ordersFragment)
-            R.id.action_settings -> navController.navigate(R.id.settingsFragment)
-            R.id.action_admin -> navController.navigate(R.id.adminFragment)
+            R.id.action_people -> openScreen(R.id.peopleFragment)
+            R.id.action_requests -> openScreen(R.id.requestsFragment)
+            R.id.action_orders -> openScreen(R.id.ordersFragment)
+            R.id.action_settings -> openScreen(R.id.settingsFragment)
+            R.id.action_admin -> openScreen(R.id.adminFragment)
             R.id.action_logout -> viewModel.logout()
             else -> return false
         }
         return true
+    }
+
+    // Does nothing if the screen is already open. Otherwise it would open twice
+    private fun openScreen(screenId: Int) {
+        if (navController.currentDestination?.id != screenId) navController.navigate(screenId)
     }
 
     // A dot on the bell, a number at Chats, and a number in the account menu
@@ -182,9 +190,14 @@ class MainActivity : AppCompatActivity() {
             // Not loaded yet, for example because the server was off
             Toast.makeText(this, R.string.still_loading, Toast.LENGTH_SHORT).show()
             viewModel.loadUser()
-        } else {
+        } else if (openUsername() != user.username) {
             navController.navigate(R.id.profileFragment, argument("username", user.username))
         }
+    }
+
+    // The person whose profile is open now, or null on any other screen
+    private fun openUsername(): String? {
+        return navController.currentBackStackEntry?.arguments?.getString("username")
     }
 
     private fun openAuth() {
