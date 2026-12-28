@@ -2,6 +2,7 @@
 // report or log entry into the same kind of row, so one screen and one adapter are enough.
 package com.devcollab.app.ui.admin
 
+import com.devcollab.app.R
 import com.devcollab.app.models.AdminOrder
 import com.devcollab.app.models.AdminUser
 import com.devcollab.app.models.AuditEntry
@@ -28,19 +29,20 @@ data class AdminRow(
     val actions: List<AdminAction> = emptyList()
 )
 
-enum class AdminAction(val text: String) {
-    BAN("Ban"),
-    UNBAN("Unban"),
-    MAKE_ADMIN("Make admin"),
-    REMOVE_ADMIN("Remove admin"),
-    REMOVE_PROJECT("Remove project"),
-    RESTORE_PROJECT("Restore project"),
-    REFUND("Refund"),
-    REPORT_DISMISS("Dismiss report"),
-    REPORT_RESOLVE("Resolve, no action"),
-    REPORT_HIDE("Hide it"),
-    REPORT_REMOVE("Remove project"),
-    REPORT_BAN("Ban author")
+// textId is the text of the button in strings.xml
+enum class AdminAction(val textId: Int) {
+    BAN(R.string.admin_ban),
+    UNBAN(R.string.admin_unban),
+    MAKE_ADMIN(R.string.admin_make_admin),
+    REMOVE_ADMIN(R.string.admin_remove_admin),
+    REMOVE_PROJECT(R.string.admin_remove_project),
+    RESTORE_PROJECT(R.string.admin_restore_project),
+    REFUND(R.string.admin_refund),
+    REPORT_DISMISS(R.string.admin_report_dismiss),
+    REPORT_RESOLVE(R.string.admin_report_resolve),
+    REPORT_HIDE(R.string.admin_report_hide),
+    REPORT_REMOVE(R.string.admin_remove_project),
+    REPORT_BAN(R.string.admin_report_ban)
 }
 
 fun userRow(user: AdminUser): AdminRow {

@@ -79,11 +79,11 @@ One section per phase. Every screen uses the same path:
 
 ### How to test it
 
-1. Start the server: `npm run dev` in `D:\DEV-COLLAB-OG\server`.
-2. Connect the phone by USB and run `adb reverse tcp:5000 tcp:5000`. This sends the phone's `localhost:5000` to the computer. Repeat it each time the phone is reconnected.
-3. Run the app on the phone and log in with a demo account (section 12 of `WEB-APP-SUMMARY.md`).
+1. The server is online, so nothing has to be started on the computer.
+2. Connect the phone by USB, only to install the app.
+3. Run the app on the phone and log in with your account.
 4. Close the app and open it again: it should go straight to the main screen.
-5. Stop the server and open the app: it should show "Try again".
+5. Turn off the internet. A new installation shows "Try again". After a login, the app opens with its saved data.
 6. Account icon → Log out: it should return to the landing screen.
 
 Unit tests: right-click `app/src/test` → Run. UI test: right-click `app/src/androidTest` → Run, with a phone or emulator connected.
@@ -276,7 +276,7 @@ The project page also has two buttons for the owner now: Edit project and Move t
 - **ActivityResultContracts:** opens another screen, such as the photo or file picker, and gives back what was chosen.
 - **ContentResolver:** reads the name, size and content of a file when we only have its Uri.
 - **Streaming:** sending a file in small pieces instead of loading it into memory first.
-- **Interceptor:** code that runs for every request. Uploads get 3 minutes to finish instead of 30 seconds.
+- **Interceptor:** code that runs for every request. Uploads get 3 minutes to finish instead of 1 minute.
 - **Mutex:** a lock. Only one save runs at a time, so the app can't make the same project twice.
 - **NonCancellable:** closing a screen stops its coroutines. The save is an exception and still finishes.
 
@@ -534,7 +534,7 @@ Also changed: `ProjectButtons` shows the Buy button, `MessageAdapter` and `PostA
 | `ui/admin/AdminAdapter.kt` | Fills the cards of all five lists |
 | `ui/admin/AdminRows.kt` | Turns a user, project, order, report or log entry into the same kind of row |
 
-Also changed: `UserRepository` and `AuthRepository` have the new calls, `MainActivity` has the new menu items, `ProfileFragment` has an Edit button, `WebLinks` opens links from Ask AI, and `ApiClient` waits up to 1 minute for the AI.
+Also changed: `UserRepository` and `AuthRepository` have the new calls, `MainActivity` has the new menu items, `ProfileFragment` has an Edit button, `WebLinks` opens links from Ask AI.
 
 ### What happens when I ask the AI something
 
@@ -795,3 +795,78 @@ The `json` column holds the whole item, because an item can have lists inside it
    `navigate()` throws an exception when the open screen doesn't have the action. After the first tap another screen was already open.
 5. **How was the app tested?**
    Unit tests on the computer, and tests on a real phone with a pretend server: forms, saving, loading, server errors, rotation, both themes and landscape.
+
+## The server is online
+
+The server runs on Railway, so the app works on any phone with internet, without my computer.
+
+| File | What changed |
+|---|---|
+| `network/ApiClient.kt` | `BASE_URL` is the online address, and the app waits up to 1 minute for an answer |
+| `README.md` | How to run the app with the online server or with one on the computer |
+
+### What happens when I log in
+
+1. **LoginFragment -> LoginViewModel -> AuthRepository -> ApiService**, as before.
+2. Retrofit adds the path to `BASE_URL` and sends the request over **HTTPS** to Railway.
+3. The server on Railway checks the password in MongoDB Atlas and sends back the `dc_token` cookie.
+4. `SavedCookieJar` saves the cookie, and the main screen opens.
+
+### Android concepts used
+
+- **HTTPS:** the data is encrypted on its way. Android blocks plain HTTP by default.
+- **Read timeout:** how long the app waits for an answer before it shows an error.
+- **Base URL:** the first part of every address. Changing one line moves the whole app to another server.
+
+### Likely viva questions
+
+1. **Where are the server and the database?**
+   The server runs on Railway. The shared database is MongoDB Atlas. The phone has its own SQLite database.
+2. **Does the app need my computer?**
+   No, only internet. Without internet it shows the data saved in SQLite.
+   When the app opens, it loads the open screen first. The copies for offline use start 5 seconds later (`MainViewModel`), so they don't slow down the first screen.
+3. **Why does the app wait up to 1 minute?**
+   A free server can sleep when nobody uses it. The first request wakes it up, which takes longer.
+4. **Why doesn't the app connect to MongoDB directly?**
+   The database password would be inside the APK, where anyone could find it. The server keeps it secret and checks every request.
+5. **Are there secrets in the app?**
+   No. The server address is public. The database password, JWT secret and Gemini key are only variables on Railway.
+
+## App icon and final clean-up
+
+| File | What it does |
+|---|---|
+| `drawable/ic_launcher_foreground.xml` | Front layer of the icon: the cube from the website's `logo.svg` |
+| `mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml` | Put the layers together: background colour, logo, and the one-colour layer |
+| `mipmap-mdpi` to `mipmap-xxxhdpi` | The same icon as ready PNG pictures, for places that can't use layers |
+| `values/colors.xml` | `launcher_background`, the dark colour behind the logo |
+| `fragment_login.xml`, `fragment_register.xml` | Show the logo above the title, like the landing screen |
+
+Also changed: the names of the sort options (`ExploreFragment`) and of the admin actions (`AdminRows`) are now in `strings.xml`. The Android robot files, one unused file and two unused imports are gone.
+
+### What happens when the phone shows the icon
+
+1. The phone reads `android:icon` in `AndroidManifest.xml`. It points to `@mipmap/ic_launcher`.
+2. Android 8 and newer find the adaptive icon in `mipmap-anydpi-v26`.
+3. The phone draws the background and the logo on top, then cuts the picture into its own shape.
+4. With themed icons on Android 13 and newer, it takes only the shape of the logo and colours it to match the wallpaper.
+
+### Android concepts used
+
+- **Adaptive icon:** an icon in layers, so every phone can cut it into its own shape.
+- **Safe zone:** a layer is 108dp, but only the 66dp circle in the middle is always visible. The logo is inside it.
+- **Vector drawable:** a picture made of shapes, so it is sharp in every size.
+- **Density (mdpi to xxxhdpi):** the same picture in several sizes, for screens with more or fewer pixels.
+
+### Likely viva questions
+
+1. **Why does the icon have two layers?**
+   The phone decides the shape. It can cut the background and never touches the logo.
+2. **How did you turn the SVG into an Android picture?**
+   An SVG path and `android:pathData` use the same commands, so the shapes and colours were copied exactly.
+3. **What does the `group` with translateX and translateY do?**
+   The logo is drawn on 64 x 64 and the layer is 108 x 108. The group moves the logo to the middle.
+4. **Why can the monochrome layer use the same file?**
+   Android only uses its shape and ignores the colours. The gaps between the three faces keep the cube recognisable.
+5. **Why are texts in strings.xml and not in the code?**
+   All texts are in one place, so they are easy to change or translate. ViewModels have no screen (Context), so their short error messages stay in the code.

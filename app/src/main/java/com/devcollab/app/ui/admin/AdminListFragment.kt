@@ -102,7 +102,7 @@ class AdminListFragment : Fragment(), AdminAdapter.Listener {
         val menu = PopupMenu(requireContext(), button)
         for (action in row.actions) {
             // ordinal is the action's place in the enum
-            menu.menu.add(0, action.ordinal, 0, action.text)
+            menu.menu.add(0, action.ordinal, 0, action.textId)
         }
         menu.setOnMenuItemClickListener { item ->
             confirm(row, AdminAction.entries[item.itemId])
@@ -118,11 +118,11 @@ class AdminListFragment : Fragment(), AdminAdapter.Listener {
         if (action == AdminAction.REMOVE_PROJECT) dialog.noteLayout.helperText = getString(R.string.admin_note_owner)
 
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.admin_question, action.text))
+            .setTitle(getString(R.string.admin_question, getString(action.textId)))
             .setMessage(row.title)
             .setView(dialog.root)
             .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(action.text) { _, _ ->
+            .setPositiveButton(action.textId) { _, _ ->
                 viewModel.runAction(row, action, dialog.noteInput.text.toString().trim())
             }
             .show()

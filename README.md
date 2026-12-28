@@ -61,17 +61,19 @@ The code is in `app/src/main/java/com/devcollab/app`:
 
 You need Android Studio and a phone or emulator with Android 8.0 or newer.
 
-1. Start the Dev-Collab server on the computer. It runs on port 5000.
-2. Open this project in Android Studio and wait for the Gradle sync.
-3. Connect the phone by USB and run this command, so the phone can reach the server:
+The server is online on Railway, so the app only needs internet.
 
-   ```
-   adb reverse tcp:5000 tcp:5000
-   ```
+1. Open this project in Android Studio and wait for the Gradle sync.
+2. Connect the phone by USB, or start an emulator.
+3. Press Run.
 
-4. Press Run.
+To make an APK file for other phones: Build > Generate App Bundles or APKs > Generate APKs.
 
-On an emulator, skip step 3 and change `BASE_URL` in `network/ApiClient.kt` to `http://10.0.2.2:5000/api/`.
+### With a server on the computer
+
+1. Start the Dev-Collab server. It runs on port 5000.
+2. Change `BASE_URL` in `network/ApiClient.kt` to `http://localhost:5000/api/`.
+3. Connect the phone by USB and run `adb reverse tcp:5000 tcp:5000`. On an emulator, use `http://10.0.2.2:5000/api/` instead.
 
 ## Tests
 

@@ -17,9 +17,9 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
 
-    // Real phone by USB: "adb reverse tcp:5000 tcp:5000" sends the phone's localhost:5000
-    // to the computer. On an emulator, use http://10.0.2.2:5000/api/ instead.
-    private const val BASE_URL = "http://localhost:5000/api/"
+    // The server is online on Railway, so the app works anywhere with internet.
+    // For a server on the computer, use http://localhost:5000/api/ (see README.md).
+    private const val BASE_URL = "https://dev-collab-production-00669b7e.up.railway.app/api/"
 
     lateinit var cookieJar: SavedCookieJar
         private set
@@ -45,18 +45,16 @@ object ApiClient {
             .addInterceptor(unauthorizedInterceptor)
             .addInterceptor { chain -> waitLongerIfNeeded(chain) }
             .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
+            // Long, because an online server that was asleep needs time to start
+            .readTimeout(1, TimeUnit.MINUTES)
             .build()
 
         service = createService(BASE_URL, httpClient)
     }
 
-    // 30 seconds can be too short after a large upload, or while the AI is thinking
+    // The server needs more time after a large upload
     private fun waitLongerIfNeeded(chain: Interceptor.Chain): Response {
         val request = chain.request()
-        if (request.url.encodedPath.endsWith("/browse/assistant")) {
-            return chain.withReadTimeout(1, TimeUnit.MINUTES).proceed(request)
-        }
         if (request.body is MultipartBody) {
             return chain.withReadTimeout(3, TimeUnit.MINUTES).proceed(request)
         }

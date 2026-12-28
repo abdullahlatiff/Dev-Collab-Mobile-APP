@@ -50,6 +50,12 @@
     <string name="explore_empty">No projects match</string>
     <string name="filters">Filters</string>
     <string name="sort">Sort: %1$s</string>
+    <string name="sort_newest">Newest</string>
+    <string name="sort_trending">Trending</string>
+    <string name="sort_popular">Most viewed</string>
+    <string name="sort_updated">Recently updated</string>
+    <string name="sort_price_low">Price: low to high</string>
+    <string name="sort_price_high">Price: high to low</string>
     <string name="open_to_collab">Open to collab</string>
     <string name="open_to_collab_long">Open to collaborators</string>
     <string name="for_sale">For sale</string>
@@ -431,6 +437,18 @@
     <string name="admin_only_removed">Only removed projects</string>
     <string name="admin_empty">Nothing here</string>
     <string name="admin_actions">Actions</string>
+    <!-- What an admin can do with a row (AdminAction) -->
+    <string name="admin_ban">Ban</string>
+    <string name="admin_unban">Unban</string>
+    <string name="admin_make_admin">Make admin</string>
+    <string name="admin_remove_admin">Remove admin</string>
+    <string name="admin_remove_project">Remove project</string>
+    <string name="admin_restore_project">Restore project</string>
+    <string name="admin_refund">Refund</string>
+    <string name="admin_report_dismiss">Dismiss report</string>
+    <string name="admin_report_resolve">Resolve, no action</string>
+    <string name="admin_report_hide">Hide it</string>
+    <string name="admin_report_ban">Ban author</string>
     <string name="admin_question">%1$s?</string>
     <string name="admin_note">Note for the audit log (optional)</string>
     <string name="admin_note_owner">The owner of the project will read this</string>

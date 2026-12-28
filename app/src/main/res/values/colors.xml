@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Light theme colours, from section 8 of WEB-APP-SUMMARY.md. Dark ones are in values-night. -->
+<!-- Light theme colours, the same as on the website. Dark ones are in values-night. -->
 <resources>
+    <!-- Behind the logo in the launcher icon: the dark theme's background. The same in both themes -->
+    <color name="launcher_background">#14181F</color>
     <color name="background">#EFEAE4</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_input">#F7F3EF</color>

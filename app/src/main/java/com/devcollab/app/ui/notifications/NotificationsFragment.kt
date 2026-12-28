@@ -9,7 +9,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import com.devcollab.app.R
 import com.devcollab.app.databinding.FragmentNotificationsBinding
 import com.devcollab.app.models.AppNotification
 import com.devcollab.app.models.UiState

@@ -85,7 +85,11 @@ class MainViewModel : ViewModel() {
         } else if (needsSync) {
             needsSync = false
             syncJob?.cancel()
-            syncJob = viewModelScope.launch { syncRepository.copyFromServer() }
+            syncJob = viewModelScope.launch {
+                // The open screen loads first. The copies for offline use can wait
+                delay(SYNC_WAIT_MS)
+                syncRepository.copyFromServer()
+            }
         }
     }
 
@@ -101,5 +105,6 @@ class MainViewModel : ViewModel() {
 
     companion object {
         private const val POLL_MS = 15000L
+        private const val SYNC_WAIT_MS = 5000L
     }
 }

@@ -11,7 +11,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.devcollab.app.R
 import com.devcollab.app.databinding.FragmentChatBinding
 import com.devcollab.app.models.ChatContent
 import com.devcollab.app.models.UiState

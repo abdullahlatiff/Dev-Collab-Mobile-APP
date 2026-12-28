@@ -30,12 +30,12 @@ class ExploreFragment : Fragment() {
 
     // The word the server expects, and the text on the screen
     private val sortOptions = listOf(
-        "new" to "Newest",
-        "trending" to "Trending",
-        "popular" to "Most viewed",
-        "updated" to "Recently updated",
-        "price-asc" to "Price: low to high",
-        "price-desc" to "Price: high to low"
+        "new" to R.string.sort_newest,
+        "trending" to R.string.sort_trending,
+        "popular" to R.string.sort_popular,
+        "updated" to R.string.sort_updated,
+        "price-asc" to R.string.sort_price_low,
+        "price-desc" to R.string.sort_price_high
     )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -96,7 +96,7 @@ class ExploreFragment : Fragment() {
     private fun showSortName() {
         for (option in sortOptions) {
             if (option.first == viewModel.filter.sort) {
-                binding.sortButton.text = getString(R.string.sort, option.second)
+                binding.sortButton.text = getString(R.string.sort, getString(option.second))
             }
         }
     }
